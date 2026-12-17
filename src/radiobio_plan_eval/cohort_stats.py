@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from scipy.stats import kruskal
 
@@ -51,7 +52,7 @@ def summarize_cohort_by_group(
             for _, g in sub.groupby(group_col, observed=True)
             if len(g) > 0
         ]
-        if len(groups_arrays) >= 2:
+        if len(groups_arrays) >= 2 and np.unique(np.concatenate(groups_arrays)).size >= 2:
             try:
                 _, kw_p = kruskal(*groups_arrays)
                 kw_p_val = float(kw_p)
