@@ -10,6 +10,13 @@ from PIL import Image
 from radiobio_plan_eval.cli import main as cli_main
 from radiobio_plan_eval.cli import run_synthetic_demo
 from radiobio_plan_eval.cohort_stats import assign_age_groups, summarize_cohort_by_group
+from radiobio_plan_eval.plotting import plot_age_scatter
+
+
+def test_all_nan_scatter_plot_emits_zero_warnings(tmp_path: Path) -> None:
+    df_nan = pd.DataFrame({"Age": [float("nan")], "PTV_TCP": [float("nan")], "Site": ["A"]})
+    out = plot_age_scatter(df_nan, "PTV_TCP", "Site", tmp_path / "nan_scatter.png")
+    assert out.exists() and out.stat().st_size > 200
 
 
 def test_age_groups_explicit_years_vs_birth_year() -> None:

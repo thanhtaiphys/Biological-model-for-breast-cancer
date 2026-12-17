@@ -96,18 +96,19 @@ def plot_age_scatter(
     fig, ax = plt.subplots(figsize=(9.5, 5.6), layout="constrained")
     if not df.empty and {age_col, metric_col, hue_col}.issubset(df.columns):
         sub = df[[age_col, metric_col, hue_col]].dropna()
-        for idx, (grp, gdf) in enumerate(sub.groupby(hue_col, observed=True)):
-            ax.scatter(
-                gdf[age_col].astype(float),
-                gdf[metric_col].astype(float),
-                label=str(grp),
-                color=OKABE_ITO[idx % len(OKABE_ITO)],
-                edgecolors="#0f172a",
-                linewidths=0.45,
-                s=36,
-                alpha=0.82,
-            )
-        ax.legend(title=hue_col, frameon=True, loc="best")
+        if not sub.empty:
+            for idx, (grp, gdf) in enumerate(sub.groupby(hue_col, observed=True)):
+                ax.scatter(
+                    gdf[age_col].astype(float),
+                    gdf[metric_col].astype(float),
+                    label=str(grp),
+                    color=OKABE_ITO[idx % len(OKABE_ITO)],
+                    edgecolors="#0f172a",
+                    linewidths=0.45,
+                    s=36,
+                    alpha=0.82,
+                )
+            ax.legend(title=hue_col, frameon=True, loc="best")
 
     ax.set_title(f"Age vs. {metric_col.replace('_', ' ')} by {hue_col}", fontsize=13, fontweight="bold")
     ax.set_xlabel("Age (years)", fontsize=11, fontweight="semibold")

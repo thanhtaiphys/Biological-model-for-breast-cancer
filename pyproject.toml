@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "radiobio-plan-eval"
 version = "2.0.0"
-description = "Self-contained Python package for radiotherapy radiobiological plan evaluation: EQD2, BED, gEUD, Poisson-LQ/Empirical TCP, LKB NTCP, Paddick CI, HI, and multi-center cohort analytics"
+description = "Self-contained Python package for radiotherapy radiobiological plan evaluation: EQD2, BED, gEUD, Logistic/Okunieff Empirical TCP, LKB NTCP, Paddick CI, HI, and multi-center cohort analytics"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

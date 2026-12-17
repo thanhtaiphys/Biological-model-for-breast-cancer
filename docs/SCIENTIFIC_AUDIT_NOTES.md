@@ -14,7 +14,7 @@ This document records the five scientific, dosimetric, and software engineering 
 - **Original `maincode.py` (lines 230–236):** Computed `VRI = PTV_V95% + Bladder_V95% + Bowel_V95% + FemurL_V95% + FemurR_V95%`, summing relative percentages across organs of unequal volumes.
 - **Fix in `v2.0.0`:** `compute_paddick_ci` implements Paddick's dimensionally consistent volume formula (Paddick 2000):
   $$CI_{\text{Paddick}} = \frac{(TV_{\text{PIV}})^2}{TV \times V_{\text{PIV}}}$$
-  using absolute volumes in $\text{cm}^3$.
+  using absolute volumes in $\text{cm}^3$. *(Note: in `evaluate_dicom_plan`, when an external body contour is not supplied, `V_PIV` is approximated by `PTV_V95 + sum(OAR_V95)` in $\text{cm}^3$; this contoured-OAR proxy omits uncontoured external tissue and assumes non-overlapping structures.)*
 
 ## 3. Tumor gEUD Parameter `a` Sign Audit & Parameter Presets
 

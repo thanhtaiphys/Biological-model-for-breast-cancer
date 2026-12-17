@@ -98,7 +98,7 @@ def compute_tcp_empirical(
     d50_eqd2_gy: float,
     gamma50: float,
 ) -> float:
-    """Empirical Poisson/Okunieff-style volume-weighted TCP from differential physical DVH.
+    """Logistic/Okunieff empirical volume-weighted TCP from differential physical DVH.
 
     Evaluates the product over differential subvolumes ``v_i`` (standard independent-subvolume
     formulation):
@@ -153,6 +153,10 @@ def compute_ntcp_lkb(
 
     eqd2 = physical_to_eqd2(physical_doses_gy, n_fractions, alpha_beta_gy)
     v = np.asarray(volumes, dtype=np.float64)
+    if eqd2.shape != v.shape or eqd2.size == 0:
+        raise ValueError("physical_doses_gy and volumes must have identical non-empty shape")
+    if np.any(v < 0):
+        raise ValueError("volumes must be non-negative")
     if float(np.sum(v)) <= 0.0:
         return 0.0
     geud = compute_geud(eqd2, v, a=1.0 / float(n))
