@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Clinical / PHI / DICOM safety exclusions (NEVER commit patient data)
+*.dcm
+*.DCM
+DataSetAll/
+Results/
+patientInfo*.csv
+outputs/
+*.log
+.DS_Store
+Thumbs.db

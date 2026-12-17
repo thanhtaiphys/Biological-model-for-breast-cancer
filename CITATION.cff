@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this radiotherapy radiobiological plan evaluation package (TCP/NTCP/EUD/BED) in your research, please cite it using the metadata below."
+type: software
+title: "Biological-model-for-breast-cancer (radiobio-plan-eval): Radiobiological Plan Evaluation (EQD2, BED, gEUD, TCP & LKB NTCP) for Multi-Site & Breast Radiotherapy"
+version: "2.0.0"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/thanhtaiphys/Biological-model-for-breast-cancer"
+url: "https://thanhtaiduong.com/bed-eqd2/"
+authors:
+  - family-names: Duong
+    given-names: Thanh-Tai
+    orcid: "https://orcid.org/0000-0001-7276-8105"
+    affiliation: "Abben Cancer Center, Spencer Hospital (Jaeger Corporation), Iowa, USA; Department of Medical Physics, Nguyen Tat Thanh University, Ho Chi Minh City, Vietnam"
+    email: "dttai@ntt.edu.vn"
+keywords:
+  - radiobiology
+  - tcp
+  - ntcp
+  - geud
+  - eqd2
+  - bed
+  - breast-cancer
+  - radiotherapy
+  - medical-physics
+  - python

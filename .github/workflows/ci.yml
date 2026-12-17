@@ -1,0 +1,46 @@
+name: CI — Tests, Lint & Demo
+
+on:
+  push:
+    branches: [main, "upgrade/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run Ruff static lint
+        run: ruff check src tests benchmarks
+
+      - name: Run unit, radiobiology, and CLI test suite
+        env:
+          MPLBACKEND: Agg
+        run: pytest --cov=radiobio_plan_eval --cov-report=term-missing
+
+      - name: Smoke-test zero-PHI synthetic demo CLI
+        env:
+          MPLBACKEND: Agg
+        run: radiobio-eval demo --output-dir /tmp/radiobio_ci_demo
