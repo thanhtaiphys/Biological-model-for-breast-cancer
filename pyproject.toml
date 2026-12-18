@@ -55,6 +55,7 @@ dev = [
 
 [project.urls]
 Homepage = "https://thanhtaiduong.com/"
+Documentation = "https://thanhtaiduong.com/radiobiology-tcp/"
 "Interactive BED/EQD2 Calculator" = "https://thanhtaiduong.com/bed-eqd2/"
 Repository = "https://github.com/thanhtaiphys/Biological-model-for-breast-cancer"
 
