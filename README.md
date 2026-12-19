@@ -1,6 +1,7 @@
 # Biological-model-for-breast-cancer (`radiobio-plan-eval`) — Radiobiological Plan Evaluation (EQD2, BED, gEUD, TCP & LKB NTCP)
 
 [![PyPI](https://img.shields.io/pypi/v/radiobio-plan-eval.svg)](https://pypi.org/project/radiobio-plan-eval/)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/thanhtaiphys/Biological-model-for-breast-cancer/blob/main/notebooks/quickstart_colab.ipynb)
 [![CI](https://github.com/thanhtaiphys/Biological-model-for-breast-cancer/actions/workflows/ci.yml/badge.svg)](https://github.com/thanhtaiphys/Biological-model-for-breast-cancer/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)](pyproject.toml)
